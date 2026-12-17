@@ -7,10 +7,16 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/test")
 public class TestController {
+    private final TestService testService;
+
+    TestController(TestService testService) {
+        this.testService = testService;
+    }
 
     @GetMapping("/sample")
     public String getMethodName() {
-        return "This is just test";
+
+        return testService.test();
     }
 
 }
