@@ -1,4 +1,4 @@
-name: Build and Deploy React App
+name: Build and Deploy Application
 
 on:
   push:
@@ -11,12 +11,13 @@ on:
     branches:
       - main
 
-permissions:
-  contents: read
-
 jobs:
-  test:
+  frontend:
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: frontend
 
     steps:
       - name: Checkout repository
@@ -39,8 +40,33 @@ jobs:
       - name: Build application
         run: yarn build
 
+  backend:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend/demo
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          cache-dependency-path: backend/demo/pom.xml
+
+      - name: Build and test application
+        run: mvn clean verify -B
+
   build-and-push:
-    needs: test
+    needs:
+      - frontend
+      - backend
+
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
 
@@ -54,10 +80,19 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_TOKEN }}
 
-      - name: Build and push Docker image
+      - name: Build and push frontend image
         uses: docker/build-push-action@v6
         with:
-          context: .
+          context: ./frontend
           push: true
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/react-app:${{ github.ref_name }}
+
+      - name: Build and push backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend/demo
+          file: ./backend/demo/dockerfile
+          push: true
+          tags: |
+            ${{ secrets.DOCKER_USERNAME }}/spring-app:${{ github.ref_name }}
