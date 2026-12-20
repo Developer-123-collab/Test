@@ -96,3 +96,40 @@ jobs:
           push: true
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/spring-app:${{ github.ref_name }}
+
+  deploy:
+    needs:
+      - build-and-push
+
+    if: startsWith(github.ref, 'refs/tags/v')
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to Linux server
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          IMAGE_TAG: ${{ github.ref_name }}
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+          DOCKER_TOKEN: ${{ secrets.DOCKER_TOKEN }}
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          port: 22
+          envs: IMAGE_TAG,DOCKER_USERNAME,DOCKER_TOKEN
+          script: |
+            echo "Logging into Docker Hub..."
+            echo "$DOCKER_TOKEN" | docker login \
+              -u "$DOCKER_USERNAME" --password-stdin
+
+            echo "Stopping existing containers..."
+            docker compose down -v
+
+            echo "Pulling new images..."
+            docker compose pull
+
+            echo "Starting containers..."
+            docker compose up
+
+            echo "Deployment completed!"
