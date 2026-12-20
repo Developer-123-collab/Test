@@ -130,6 +130,6 @@ jobs:
             docker compose pull
 
             echo "Starting containers..."
-            docker compose up
+            docker compose up -d
 
             echo "Deployment completed!"
