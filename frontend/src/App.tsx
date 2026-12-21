@@ -29,7 +29,7 @@ function App() {
       <input
         value={userName}
         onChange={(e) => setUserName(e.target.value)}
-        placeholder="Name of the user"
+        placeholder="Name of the user124545454"
       />
       <button type="button" onClick={handleSave}>
         CLICK

@@ -119,6 +119,15 @@ jobs:
           port: 22
           envs: IMAGE_TAG,DOCKER_USERNAME,DOCKER_TOKEN
           script: |
+            set -e
+            echo "Updating VERSION in .env..."
+            if grep -q '^VERSION=' .env; then
+              sed -i "s|^VERSION=.*|VERSION=${IMAGE_TAG}|" .env
+            else
+              echo "VERSION=${IMAGE_TAG}" >> .env
+            fi
+            grep '^VERSION=' .env
+
             echo "Logging into Docker Hub..."
             echo "$DOCKER_TOKEN" | docker login \
               -u "$DOCKER_USERNAME" --password-stdin
