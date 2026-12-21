@@ -1,6 +1,8 @@
 package com.example.demo.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -13,10 +15,10 @@ public class TestController {
         this.testService = testService;
     }
 
-    @GetMapping("/sample")
-    public String getMethodName() {
-
-        return testService.test();
+    @PostMapping("/sample")
+    public String getMethodName(@RequestBody CreateRequest request) {
+        testService.test(request.name());
+        return "success";
     }
 
 }
