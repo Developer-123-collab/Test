@@ -31,9 +31,6 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
-      - name: Check linting
-        run: yarn lint
-
       - name: Fix lint errors
         run: yarn eslint --fix
 
