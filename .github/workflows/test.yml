@@ -34,6 +34,9 @@ jobs:
       - name: Check linting
         run: yarn lint
 
+      - name: Fix lint errors
+        run: yarn eslint --fix
+
       - name: Check TypeScript
         run: yarn tsc
 
@@ -133,7 +136,7 @@ jobs:
               -u "$DOCKER_USERNAME" --password-stdin
 
             echo "Stopping existing containers..."
-            docker compose down -v
+            docker compose down
 
             echo "Pulling new images..."
             docker compose pull
