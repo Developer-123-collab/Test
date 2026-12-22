@@ -1,5 +1,5 @@
 import React from "react";
-import { QueryClientProvider, QueryClient } from "react-query";
+import { QueryClient,QueryClientProvider } from "react-query";
 
 type Props = {
   children: React.ReactNode;
