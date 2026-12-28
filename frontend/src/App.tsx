@@ -1,4 +1,6 @@
-import { Button } from "@mui/material";
+import { BrowserRouter,Navigate, Route, Routes } from "react-router-dom";
+
+import Login from "./components/login/Login";
 
 import "./App.css";
 
@@ -16,15 +18,13 @@ window.API_URL = import.meta.env.DEV
 
 function App() {
   return (
-    <div style={{ display: "flex", justifyContent: "center" }}>
-      <Button
-        onClick={() => {
-          console.log("CLICKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKk");
-        }}
-      >
-        Click
-      </Button>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
