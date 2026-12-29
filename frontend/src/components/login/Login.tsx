@@ -1,4 +1,4 @@
-import { type ReactNode,useState } from "react";
+import { type ReactNode, useState } from "react";
 
 import {
   LockOutlined,
@@ -146,7 +146,9 @@ function Login() {
               sx={{ position: "relative", animation: "rise .6s .2s both" }}
             >
               <Typography variant="h3" component="p">
-                {isSignUp ? "Good to have you here" : "Nice to see you again"}
+                {isSignUp
+                  ? "Good to have you here"
+                  : "Nice to see you again Shreyas"}
               </Typography>
               <Typography sx={{ mt: 2, mb: 4, opacity: 0.8 }}>
                 {isSignUp
