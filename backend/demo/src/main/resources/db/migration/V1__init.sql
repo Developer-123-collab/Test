@@ -37,7 +37,7 @@ SET default_table_access_method = heap;
 -- Name: users; Type: TABLE; Schema: public; Owner: -
 --
 
-CREATE TABLE public.users IF NOT EXISTS (
+CREATE TABLE public.users (
     id integer NOT NULL,
     email character varying(255),
     password character varying(255),
