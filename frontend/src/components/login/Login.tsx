@@ -1,19 +1,16 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 
 import {
   LockOutlined,
   MailOutlined,
-  PersonOutlined,
   Visibility,
   VisibilityOff,
 } from "@mui/icons-material";
 import {
   Box,
   Button,
-  Checkbox,
   createTheme,
   CssBaseline,
-  FormControlLabel,
   GlobalStyles,
   IconButton,
   InputAdornment,
@@ -23,6 +20,8 @@ import {
   ThemeProvider,
   Typography,
 } from "@mui/material";
+
+import { useSignin } from "../../hooks/userHook";
 
 const ink = "#24175c";
 const violet = "#5b3df5";
@@ -50,6 +49,28 @@ function Login() {
   const [show, setShow] = useState(false);
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
+
+  const { mutate: signIn, status: signInStatus } = useSignin();
+
+  useEffect(() => {
+    if (signInStatus === "success") {
+      console.log("User created successfully!!!!!!!!!");
+    } else if (signInStatus === "error") {
+      console.log("Failed to create user!!!!");
+    }
+  }, [signInStatus]);
+
+  const handleSignIn = () => {
+    if (!isSignUp) {
+      return;
+    }
+
+    signIn({
+      email: email,
+      password: password,
+      role: "ADMIN",
+    });
+  };
 
   const toggle = () => {
     setIsSignUp(!isSignUp);
@@ -187,12 +208,7 @@ function Login() {
               <Typography variant="h4" component="h1" color={ink}>
                 {isSignUp ? "Create account" : "Log in"}
               </Typography>
-              {isSignUp && (
-                <TextField
-                  label="Full name"
-                  slotProps={adorn(<PersonOutlined />)}
-                />
-              )}
+
               <TextField
                 value={email}
                 label="Email"
@@ -208,29 +224,18 @@ function Login() {
                 slotProps={adorn(<LockOutlined />, eye)}
               />
 
-              {isSignUp ? (
-                <TextField
-                  label="Confirm password"
-                  type={show ? "text" : "password"}
-                  slotProps={adorn(<LockOutlined />)}
-                />
-              ) : (
-                <Box
-                  sx={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                  }}
-                >
-                  <FormControlLabel
-                    control={<Checkbox />}
-                    label="Remember me"
-                  />
-                  <Link component="button" underline="hover">
-                    Forgot password?
-                  </Link>
-                </Box>
-              )}
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+              >
+                <Link component="button" underline="hover">
+                  Forgot password?
+                </Link>
+              </Box>
+
               <Button
                 variant="contained"
                 size="large"
@@ -243,6 +248,7 @@ function Login() {
                     boxShadow: `0 10px 24px ${violet}66`,
                   },
                 }}
+                onClick={handleSignIn}
               >
                 {isSignUp ? "Create account" : "Log in"}
               </Button>
