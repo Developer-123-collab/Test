@@ -2,7 +2,6 @@
 -- PostgreSQL database dump
 --
 
-\restrict RclZ9lFWsvuI6b0NrNAbb0iGuMbOhZ6sOLnjJdjfRDangfJOnRXW8Ngt1XEh5bE
 
 -- Dumped from database version 17.12
 -- Dumped by pg_dump version 17.12
@@ -72,5 +71,4 @@ ALTER TABLE ONLY public.users
 -- PostgreSQL database dump complete
 --
 
-\unrestrict RclZ9lFWsvuI6b0NrNAbb0iGuMbOhZ6sOLnjJdjfRDangfJOnRXW8Ngt1XEh5bE
 
